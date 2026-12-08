@@ -263,6 +263,105 @@
       header.hero h1 { font-size: 1.8rem; padding-right: 76px; }
       .lang-switch { top: 16px; right: 16px; padding: 5px 10px; font-size: 0.8rem; }
     }
+    .print-btn {
+  position: absolute;
+  top: 20px;
+  right: 96px; /* décalé à gauche du bouton .lang-switch */
+  background: var(--quote-bg);
+  color: var(--accent);
+  border: 1px solid rgba(78, 168, 222, 0.4);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.print-btn:hover {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+    padding: 0 !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  .container {
+    max-width: 100% !important;
+  }
+
+  .lang-switch,
+  .print-btn {
+    display: none !important;
+  }
+
+  header.hero,
+  section.card {
+    background: #ffffff !important;
+    color: #111827 !important;
+    border: 1px solid #d1d5db !important;
+    box-shadow: none !important;
+    padding: 16px 20px !important;
+    margin-bottom: 14px !important;
+    break-inside: avoid;
+  }
+
+  header.hero h1 {
+    color: #0f172a !important;
+    font-size: 1.8rem !important;
+    padding-right: 0 !important;
+  }
+
+  header.hero h2,
+  .job-title,
+  .contact-item a {
+    color: #0369a1 !important;
+  }
+
+  .quote {
+    background: #f8fafc !important;
+    color: #334155 !important;
+    border-left-color: #0369a1 !important;
+  }
+
+  .job-date,
+  .job-location,
+  .contact-item {
+    color: #475569 !important;
+  }
+
+  .tag {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+
+  .certif-item {
+    background: #f0fdfa !important;
+    color: #0f172a !important;
+    border-left-color: #0f766e !important;
+  }
+
+  .certif-badge {
+    color: #0f766e !important;
+  }
+
+  .job-item,
+  .certif-item {
+    break-inside: avoid;
+  }
+}
   </style>
 </head>
 <body>
@@ -282,6 +381,9 @@
         <div class="contact-item">💼 <a href="https://www.linkedin.com/in/vincent-thouvenel/" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
         <div class="contact-item">📍 Coudoux (26 ans — Permis B)</div>
       </div>
+      <button type="button" class="print-btn" onclick="window.print()" aria-label="Enregistrer le CV en PDF">
+  📄 PDF
+</button>
     </header>
 
     
